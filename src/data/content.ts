@@ -15,12 +15,13 @@ import {
 // All page copy lives here so it can be reviewed by Dr. Neha in one place
 // (and translated to Hindi later). NMC-safe wording: no "best", no cure claims.
 
+// Root-relative so the same nav works on /adult-vaccination/ and /privacy/.
 export const nav = [
-  { label: "When to consult", href: "#when" },
-  { label: "Expertise", href: "#expertise" },
-  { label: "About", href: "#about" },
-  { label: "For doctors", href: "#refer" },
-  { label: "FAQs", href: "#faq" },
+  { label: "Expertise", href: "/#expertise" },
+  { label: "Know your doctor", href: "/#know" },
+  { label: "Adult vaccination", href: "/adult-vaccination/" },
+  { label: "For doctors", href: "/#refer" },
+  { label: "FAQs", href: "/#faq" },
 ];
 
 export const hero = {
@@ -95,7 +96,7 @@ export const expertise: { icon: LucideIcon; title: string; text: string; id: str
 ];
 
 export const alsoTreat =
-  "Also: pneumonia, urinary, skin, bone & joint and post-surgical infections, travel and tropical fevers (dengue, typhoid, malaria, scrub typhus) and adult vaccination advice.";
+  "Also: pneumonia, urinary, skin, bone & joint and post-surgical infections, travel and tropical fevers (dengue, typhoid, malaria, scrub typhus) and adult vaccination.";
 
 export const about = {
   eyebrow: "About Dr. Neha",
@@ -139,8 +140,7 @@ export const academics = {
   ],
   // TODO(CLIENT): publications, conference talks, awards
   items: [
-    "Selected publications: list to be added",
-    "National and international conference talks: list to be added",
+    "Publications, awards and conference talks: see Know your doctor",
     "Media and podcast appearances, including public updates on outbreaks such as Nipah",
   ],
 };

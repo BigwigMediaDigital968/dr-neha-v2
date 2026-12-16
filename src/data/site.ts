@@ -49,6 +49,7 @@ export const links = {
   tel: `tel:${site.phoneE164}`,
   // Deliberately generic: never names a condition (privacy for HIV/TB patients).
   whatsapp: waText(`Hello, I would like to book a consultation with ${site.name}.`),
+  vaccination: waText(`Hello, I would like to book an adult vaccination consultation with ${site.name}.`),
   referral: waText(`Hello ${site.shortName}, I am a doctor and would like to refer a patient. Brief summary: `),
   mail: `mailto:${site.email}`,
   maps: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`,

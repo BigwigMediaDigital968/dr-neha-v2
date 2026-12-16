@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type SVGProps } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type SVGProps } from "react";
 import clsx from "clsx";
+import Link from "next/link";
 import { Menu, X, Phone, CalendarCheck, MapPin, ArrowLeft, ArrowRight, ArrowUpRight, Star, ShieldCheck } from "lucide-react";
 import { nav, testimonials } from "@/data/content";
+import { profile } from "@/data/profile";
 import { site, links } from "@/data/site";
 import { Button, WhatsAppIcon } from "@/components/ui";
 
@@ -28,7 +30,7 @@ export function RevealObserver() {
   return null;
 }
 
-export function Header() {
+export function Header({ bookHref = "/#book" }: { bookHref?: string }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -54,7 +56,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
-        <a href="#top" className="flex items-center gap-3" aria-label={`${site.name}, home`}>
+        <Link href="/" className="flex items-center gap-3" aria-label={`${site.name}, home`}>
           <span className="display grid size-10 place-items-center rounded-full bg-navy-900 text-[15px] font-semibold tracking-[-0.04em] text-white">
             NR
           </span>
@@ -64,10 +66,10 @@ export function Header() {
               Infectious Diseases
             </span>
           </span>
-        </a>
+        </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[15px] font-medium text-muted">
+        <nav aria-label="Primary" className="hidden xl:block">
+          <ul className="flex items-center gap-7 whitespace-nowrap text-[15px] font-medium text-muted">
             {nav.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="transition-colors hover:text-navy-900">
@@ -78,8 +80,8 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden lg:block">
-          <Button href="#book" arrow>
+        <div className="hidden xl:block">
+          <Button href={bookHref} arrow>
             Book consultation
           </Button>
         </div>
@@ -87,7 +89,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="grid size-11 place-items-center rounded-full border border-line lg:hidden"
+          className="grid size-11 place-items-center rounded-full border border-line xl:hidden"
           aria-label="Open menu"
           aria-expanded={open}
         >
@@ -98,7 +100,7 @@ export function Header() {
       {/* Mobile sheet */}
       <div
         className={clsx(
-          "fixed inset-0 z-50 bg-white transition-opacity duration-200 lg:hidden",
+          "fixed inset-0 z-50 bg-white transition-opacity duration-200 xl:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0",
         )}
         role="dialog"
@@ -128,7 +130,7 @@ export function Header() {
         </ul>
         <div className="px-5 pt-8">
           <a
-            href="#book"
+            href={bookHref}
             onClick={() => setOpen(false)}
             className="flex min-h-14 items-center justify-center rounded-full bg-navy-900 text-base font-semibold text-white"
           >
@@ -140,7 +142,7 @@ export function Header() {
   );
 }
 
-export function MobileCtaBar() {
+export function MobileCtaBar({ bookHref = "/#book", whatsappHref = links.whatsapp }: { bookHref?: string; whatsappHref?: string }) {
   const [hide, setHide] = useState(false);
   useEffect(() => {
     const target = document.getElementById("book");
@@ -164,11 +166,11 @@ export function MobileCtaBar() {
           <Phone className="size-[18px]" aria-hidden />
           Call
         </a>
-        <a href={links.whatsapp} target="_blank" rel="noopener noreferrer" className={clsx(item, "bg-soft text-navy-900")}>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={clsx(item, "bg-soft text-navy-900")}>
           <WhatsAppIcon className="size-[18px] text-[#1da851]" />
           WhatsApp
         </a>
-        <a href="#book" className={clsx(item, "bg-navy-900 text-white")}>
+        <a href={bookHref} className={clsx(item, "bg-navy-900 text-white")}>
           <CalendarCheck className="size-[18px]" aria-hidden />
           Book
         </a>
@@ -178,19 +180,23 @@ export function MobileCtaBar() {
 }
 
 /** Static-site form: composes a WhatsApp or email message, no backend required. */
-export function AppointmentForm() {
+export function AppointmentForm({ kind = "general" }: { kind?: "general" | "vaccination" }) {
+  const vaccination = kind === "vaccination";
   const [error, setError] = useState("");
 
   function compose(form: HTMLFormElement) {
     const d = new FormData(form);
     const lines = [
-      `Hello, I would like to book a consultation with ${site.name}.`,
+      vaccination
+        ? `Hello, I would like to book an adult vaccination consultation with ${site.name}.`
+        : `Hello, I would like to book a consultation with ${site.name}.`,
       `Name: ${d.get("name")}`,
       `Phone: ${d.get("phone")}`,
       d.get("age") ? `Patient age: ${d.get("age")}` : "",
       `Visit type: ${d.get("mode")}`,
       d.get("date") ? `Preferred date: ${d.get("date")}` : "",
-      d.get("concern") ? `Concern: ${d.get("concern")}` : "",
+      d.get("concern") ? `${vaccination ? "Vaccines / notes" : "Concern"}: ${d.get("concern")}` : "",
+      d.get("reminders") ? "Please send me reminders for my next dose." : "",
     ].filter(Boolean);
     return lines.join("\n");
   }
@@ -205,7 +211,7 @@ export function AppointmentForm() {
     if (via === "whatsapp") {
       window.open(links.buildWhatsapp(msg), "_blank", "noopener");
     } else {
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Appointment request")}&body=${encodeURIComponent(msg)}`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(vaccination ? "Adult vaccination appointment" : "Appointment request")}&body=${encodeURIComponent(msg)}`;
     }
   }
 
@@ -241,7 +247,7 @@ export function AppointmentForm() {
       <fieldset className="sm:col-span-2">
         <legend className={label}>Visit type</legend>
         <div className="flex flex-wrap gap-2">
-          {["OPD visit", "In-patient / ICU consult", "Video follow-up"].map((m, i) => (
+          {(vaccination ? ["Vaccination consultation", "Travel vaccines", "Family / group"] : ["OPD visit", "In-patient / ICU consult", "Video follow-up"]).map((m, i) => (
             <label key={m} className="cursor-pointer">
               <input type="radio" name="mode" value={m} defaultChecked={i === 0} className="peer sr-only" />
               <span className="inline-block rounded-full border border-line px-4 py-2 text-sm font-medium transition-colors peer-checked:border-navy-900 peer-checked:bg-navy-900 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-teal-700">
@@ -252,13 +258,23 @@ export function AppointmentForm() {
         </div>
       </fieldset>
       <div className="sm:col-span-2">
-        <label htmlFor="f-concern" className={label}>Concern <span className="font-normal text-muted">(optional)</span></label>
-        <textarea id="f-concern" name="concern" rows={3} className={field} placeholder="e.g. fever for 3 weeks" />
+        <label htmlFor="f-concern" className={label}>{vaccination ? "Vaccines you're asking about" : "Concern"} <span className="font-normal text-muted">(optional)</span></label>
+        <textarea id="f-concern" name="concern" rows={3} className={field} placeholder={vaccination ? "e.g. flu and pneumonia vaccine for my father" : "e.g. fever for 3 weeks"} />
       </div>
       <label className="flex items-start gap-3 text-sm text-muted sm:col-span-2">
         <input type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-navy-900" />
-        <span>I agree to be contacted about my appointment. My details are used only for this request.</span>
+        <span>
+          I have read the{" "}
+          <a href="/privacy/" className="font-semibold text-teal-700 underline underline-offset-2">privacy notice</a> and agree that my details are used only to
+          arrange this appointment. I can withdraw this consent at any time.
+        </span>
       </label>
+      {vaccination && (
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-muted sm:col-span-2">
+          <input type="checkbox" name="reminders" value="yes" className="mt-0.5 size-5 shrink-0 accent-navy-900" />
+          <span>Optional: remind me on WhatsApp when my next dose is due.</span>
+        </label>
+      )}
       {error && <p className="text-sm font-medium text-[#b4231f] sm:col-span-2" role="alert">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <button type="submit" className="inline-flex min-h-12 items-center gap-2.5 rounded-full bg-navy-900 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-navy-700">
@@ -469,6 +485,75 @@ export function MapEmbed() {
           </span>
         </button>
       )}
+    </div>
+  );
+}
+
+/**
+ * "Know your doctor" record: ARIA tabs (arrow keys move between tabs), one list per tab.
+ * Tabs with no entries are hidden, so the section shrinks gracefully as the CV fills in.
+ */
+export function KnowTabs() {
+  const tabs = profile.tabs.filter((t) => t.entries.length > 0);
+  const [active, setActive] = useState(tabs[0]?.id);
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const onKey = (e: ReactKeyboardEvent, i: number) => {
+    const dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!dir) return;
+    e.preventDefault();
+    const next = (i + dir + tabs.length) % tabs.length;
+    setActive(tabs[next].id);
+    refs.current[next]?.focus();
+  };
+
+  return (
+    <div className="rounded-[28px] bg-white p-3 md:p-4">
+      <div role="tablist" aria-label="Dr. Neha's record" className="flex gap-1.5 overflow-x-auto rounded-full bg-surface p-1.5 [scrollbar-width:none]">
+        {tabs.map((t, i) => (
+          <button
+            key={t.id}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
+            role="tab"
+            type="button"
+            id={`tab-${t.id}`}
+            aria-selected={active === t.id}
+            aria-controls={`panel-${t.id}`}
+            tabIndex={active === t.id ? 0 : -1}
+            onClick={() => setActive(t.id)}
+            onKeyDown={(e) => onKey(e, i)}
+            className={clsx(
+              "min-h-11 shrink-0 cursor-pointer rounded-full px-4 text-sm font-semibold transition-colors duration-200 md:px-5",
+              active === t.id ? "bg-navy-900 text-white" : "text-muted hover:text-navy-900",
+            )}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+      {tabs.map((t) => (
+        <div key={t.id} role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={active !== t.id} className="px-3 pt-4 md:px-5">
+          <ol>
+            {t.entries.map((e, i) => (
+              <li key={i} className="grid gap-1 border-b border-line py-5 last:border-0 sm:grid-cols-[120px_1fr] sm:gap-6">
+                <span className="text-sm font-semibold tabular-nums text-teal-700">{e.year}</span>
+                <span>
+                  <span className="display block text-[19px] font-semibold leading-snug tracking-[-0.01em] text-navy-900">
+                    {e.href ? (
+                      <a href={e.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">{e.title}</a>
+                    ) : (
+                      e.title
+                    )}
+                  </span>
+                  {e.meta && <span className="mt-1 block text-[15px] text-muted">{e.meta}</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
     </div>
   );
 }

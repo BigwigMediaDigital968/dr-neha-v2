@@ -1,4 +1,4 @@
-import { Check, Clock, MapPin, Phone, Mail, Plus, ArrowRight, AlertCircle } from "lucide-react";
+import { Check, Clock, MapPin, Phone, Mail, Plus, ArrowRight, AlertCircle, FileText, BadgeCheck, Languages, ShieldCheck } from "lucide-react";
 import {
   Button,
   Container,
@@ -13,7 +13,8 @@ import {
   YouTubeIcon,
   FacebookIcon,
 } from "@/components/ui";
-import { AppointmentForm, MapEmbed, TestimonialCarousel } from "@/components/client";
+import { AppointmentForm, KnowTabs, MapEmbed, TestimonialCarousel } from "@/components/client";
+import { profile } from "@/data/profile";
 import { site, links } from "@/data/site";
 import * as c from "@/data/content";
 
@@ -227,10 +228,52 @@ export function Expertise() {
   );
 }
 
+/* ───────────────────────── Adult vaccination promo (links to its own landing page) ───────────────────────── */
+export function VaxPromo() {
+  const chips = ["Flu", "Pneumonia", "Shingles", "Hepatitis B", "HPV", "Tdap", "Travel"];
+  return (
+    <section aria-labelledby="vaxp-title" className="py-16 md:py-24">
+      <Container>
+        <div className="reveal relative overflow-hidden rounded-[32px] bg-teal-700 text-white">
+          <MicrobePattern className="pointer-events-none absolute -right-16 -top-16 w-[480px] text-white/[0.08]" />
+          <div className="relative grid items-center gap-10 px-6 py-12 md:px-12 md:py-14 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-teal-100">
+                <ShieldCheck className="size-4" aria-hidden /> Adult Vaccination Programme
+              </p>
+              <h2 id="vaxp-title" className="display mt-4 text-[clamp(2rem,4vw,3.25rem)] font-light">
+                Vaccines aren&apos;t only for children.
+              </h2>
+              <p className="mt-5 max-w-[54ch] text-[17px] leading-relaxed text-white/80">
+                A personal vaccination plan for adults, based on your age, health, work and travel. Especially useful if you are over 50, have diabetes or a chronic illness, have low immunity, or are planning a pregnancy or travel.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/adult-vaccination/" variant="light" arrow>
+                  Explore the programme
+                </Button>
+                <Button href={links.vaccination} variant="ghost" external>
+                  <WhatsAppIcon className="size-5" /> Ask on WhatsApp
+                </Button>
+              </div>
+            </div>
+            <ul className="flex flex-wrap gap-2 lg:col-span-5 lg:justify-end" aria-label="Vaccines covered">
+              {chips.map((ch) => (
+                <li key={ch} className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[15px] font-medium backdrop-blur">
+                  {ch}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
 /* ───────────────────────── About ───────────────────────── */
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="py-16 md:py-24">
+    <section id="about" aria-labelledby="about-title" className="pb-16 md:pb-24">
       <Container className="grid items-start gap-12 lg:grid-cols-12">
         <div className="reveal lg:sticky lg:top-28 lg:col-span-5">
           <Portrait src={site.portraitAbout} alt={`${site.name} in consultation`} className="aspect-[4/5] w-full" />
@@ -251,19 +294,103 @@ export function About() {
             <p className="display text-[26px] font-light leading-snug text-navy-900">“{c.about.quote}”</p>
           </blockquote>
 
-          <div className="reveal mt-10 rounded-[28px] bg-navy-900 p-7 text-white md:p-9">
-            <p className="eyebrow text-teal-100">Training & role</p>
-            <ol className="mt-6 space-y-6">
-              {c.about.timeline.map((t, i) => (
-                <li key={t.k} className="relative flex gap-5">
-                  <span className="display relative z-10 grid size-12 shrink-0 place-items-center rounded-full border border-white/20 text-sm font-semibold">
-                    {t.k}
-                  </span>
-                  {i < c.about.timeline.length - 1 && <span className="absolute left-6 top-12 h-6 w-px bg-white/20" aria-hidden />}
-                  <span className="pt-3 leading-snug text-white/85">{t.v}</span>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* ───────────────────────── Know your doctor (academics, CV, awards, publications) ───────────────────────── */
+export function KnowDoctor() {
+  const cvHref = profile.cvUrl ?? `${links.mail}?subject=${encodeURIComponent("Request for CV")}`;
+  return (
+    <section id="know" aria-labelledby="know-title" className="bg-surface py-16 md:py-24">
+      <Container className="grid items-start gap-10 lg:grid-cols-12">
+        {/* Profile card */}
+        <aside className="reveal overflow-hidden rounded-[32px] bg-navy-900 text-white lg:sticky lg:top-28 lg:col-span-4">
+          <div className="relative h-64 overflow-hidden bg-linear-to-br from-navy-800 via-navy-900 to-teal-700">
+            <MicrobePattern className="absolute -right-12 -top-8 w-[120%] text-white/[0.07]" />
+            <div className="absolute inset-x-[18%] bottom-0 h-[78%] rounded-t-full bg-white/10" aria-hidden />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/hero-doctor.webp"
+              alt=""
+              width={697}
+              height={1040}
+              loading="lazy"
+              className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-auto object-contain object-bottom"
+            />
+          </div>
+          <div className="p-7">
+            <p className="display text-2xl font-semibold tracking-[-0.02em]">{site.name}</p>
+            <p className="mt-1 text-sm text-white/70">{site.role}, {site.hospitalShort}</p>
+            <ul className="mt-6 grid grid-cols-3 gap-2">
+              {profile.highlights.map((h) => (
+                <li key={h.value} className="rounded-2xl bg-white/[0.06] p-3">
+                  <span className="display block text-xl font-semibold">{h.value}</span>
+                  <span className="mt-1 block text-[11px] leading-snug text-white/60">{h.label}</span>
                 </li>
               ))}
-            </ol>
+            </ul>
+            <dl className="mt-6 space-y-3 text-sm">
+              <div className="flex gap-3">
+                <dt><BadgeCheck className="mt-0.5 size-4 text-teal-100" aria-label="Registration" /></dt>
+                <dd className="text-white/80">{profile.registration}</dd>
+              </div>
+              <div className="flex gap-3">
+                <dt><Languages className="mt-0.5 size-4 text-teal-100" aria-label="Languages" /></dt>
+                <dd className="text-white/80">{profile.languages}</dd>
+              </div>
+            </dl>
+            <p className="eyebrow mt-6 text-[11px] text-teal-100">Memberships</p>
+            <ul className="mt-2 space-y-1.5 text-sm text-white/80">
+              {profile.memberships.map((m) => (
+                <li key={m}>{m}</li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-2">
+              <Button href={cvHref} variant="light" external={!!profile.cvUrl}>
+                <FileText className="size-4" aria-hidden /> {profile.cvUrl ? "Download CV" : "Request CV"}
+              </Button>
+              <Button href={site.social.linkedin} variant="ghost" external>
+                <LinkedInIcon className="size-4" /> LinkedIn
+              </Button>
+            </div>
+          </div>
+        </aside>
+
+        {/* Record */}
+        <div className="min-w-0 lg:col-span-8">
+          <div className="reveal">
+            <Eyebrow>{profile.eyebrow}</Eyebrow>
+            <SectionTitle id="know-title" className="mt-4">
+              {profile.title}
+            </SectionTitle>
+            <p className="mt-6 max-w-[60ch] text-[17px] leading-relaxed text-muted">{profile.intro}</p>
+          </div>
+          <div className="reveal mt-10">
+            <KnowTabs />
+          </div>
+          <div className="mt-4 grid gap-4 md:grid-cols-5">
+            <div className="reveal rounded-[28px] bg-white p-7 md:col-span-3">
+              <p className="eyebrow text-[11px] text-teal-700">Academic interests</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {profile.interests.map((it) => (
+                  <li key={it} className="rounded-full bg-surface px-3.5 py-1.5 text-[13px] font-medium text-navy-900">
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="reveal flex flex-col justify-between gap-5 rounded-[28px] bg-teal-700 p-7 text-white md:col-span-2">
+              <p className="display text-[22px] font-light leading-snug">Conferences, CMEs, podcasts and media on infections.</p>
+              <a
+                href={`${links.mail}?subject=${encodeURIComponent("Speaking / media invitation")}`}
+                className="inline-flex items-center gap-1.5 text-[15px] font-semibold underline-offset-4 hover:underline"
+              >
+                Invite to speak <ArrowRight className="size-4" aria-hidden />
+              </a>
+            </div>
           </div>
         </div>
       </Container>
@@ -603,9 +730,9 @@ export function Footer() {
             </ul>
           </div>
           <nav aria-label="Footer" className="md:col-span-3">
-            <p className="eyebrow text-white">On this page</p>
+            <p className="eyebrow text-white">Explore</p>
             <ul className="mt-4 space-y-2.5 text-[15px]">
-              {[...c.nav, { label: "Book a consultation", href: "#book" }].map((n) => (
+              {[...c.nav, { label: "Book a consultation", href: "/#book" }, { label: "Privacy notice", href: "/privacy/" }].map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="hover:text-white">{n.label}</a>
                 </li>

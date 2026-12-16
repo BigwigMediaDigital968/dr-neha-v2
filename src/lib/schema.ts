@@ -1,5 +1,5 @@
 import { site } from "@/data/site";
-import { faqs, expertise } from "@/data/content";
+import { expertise } from "@/data/content";
 
 const address = {
   "@type": "PostalAddress",
@@ -41,14 +41,17 @@ export function buildJsonLd() {
         name: site.name,
         inLanguage: "en-IN",
       },
-      {
-        "@type": "FAQPage",
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
     ],
   };
 }
+
+/** FAQPage markup for one page's own questions (kept per page, never site-wide). */
+export function faqJsonLd(list: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: list.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+export const ldScript = (data: object) => ({ __html: JSON.stringify(data).replace(/</g, "\\u003c") });
