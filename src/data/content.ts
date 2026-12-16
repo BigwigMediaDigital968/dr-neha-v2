@@ -189,3 +189,49 @@ export const tips = {
 
 export const disclaimer =
   "Information on this website is for general awareness only and is not a substitute for a medical consultation. In an emergency, go to the nearest hospital emergency department.";
+
+// TODO(CLIENT): replace with real quotes collected with the patient's written consent.
+// The quotes, rating and count below are PLACEHOLDERS written for the design. Do not launch
+// with them. Experience only, no outcome claims (NMC).
+export const testimonials = {
+  placeholder: true,
+  // TODO(CLIENT): real figures from her Google Business Profile.
+  rating: "4.9",
+  reviewCount: "120+",
+  items: [
+    {
+      quote:
+        "She went through every old report before saying anything, then explained what was causing the fever and why. For the first time we understood the plan.",
+      name: "R. S.",
+      role: "Family member · Gurugram",
+    },
+    {
+      quote:
+        "During my father's ICU stay she was calm and clear with us every day: which antibiotic, why, and for how long. That made a very hard week easier.",
+      name: "A. K.",
+      role: "Daughter of a patient",
+    },
+    {
+      quote: "Respectful, unhurried and completely confidential. I never once felt judged.",
+      name: "Patient",
+      role: "Delhi NCR",
+    },
+    {
+      quote:
+        "Our physician referred us after weeks of fever. She coordinated the tests and kept our doctor updated, so nothing fell through the gaps.",
+      name: "M. G.",
+      role: "Patient · Faridabad",
+    },
+    {
+      quote:
+        "She explained in Hindi for my mother and in detail for me. We always knew what was happening and what to watch for at home.",
+      name: "S. P.",
+      role: "Son of a patient",
+    },
+    {
+      quote: "Clear written plan, quick replies to our questions, and follow-up until the very end. We felt looked after.",
+      name: "N. R.",
+      role: "Patient · Gurugram",
+    },
+  ],
+};

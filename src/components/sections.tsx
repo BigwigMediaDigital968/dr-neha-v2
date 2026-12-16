@@ -1,4 +1,4 @@
-import { Check, Clock, MapPin, Phone, Mail, Plus, ArrowRight, Star, AlertCircle } from "lucide-react";
+import { Check, Clock, MapPin, Phone, Mail, Plus, ArrowRight, AlertCircle } from "lucide-react";
 import {
   Button,
   Container,
@@ -13,7 +13,7 @@ import {
   YouTubeIcon,
   FacebookIcon,
 } from "@/components/ui";
-import { AppointmentForm, MapEmbed } from "@/components/client";
+import { AppointmentForm, MapEmbed, TestimonialCarousel } from "@/components/client";
 import { site, links } from "@/data/site";
 import * as c from "@/data/content";
 
@@ -403,28 +403,22 @@ export function Academics() {
   );
 }
 
-/* ───────────────────────── Reviews (NMC-safe: link out, no curated testimonials) ───────────────────────── */
+/* ───────────────────────── Testimonials (carousel; consented, experience only) ───────────────────────── */
 export function Reviews() {
   return (
-    <section aria-labelledby="rev-title" className="py-16 md:py-20">
+    <section id="reviews" aria-labelledby="rev-title" className="py-16 md:py-24">
       <Container>
-        <div className="reveal flex flex-col items-start justify-between gap-8 rounded-[32px] border border-line p-8 md:flex-row md:items-center md:p-12">
+        <div className="reveal mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <div className="flex gap-1 text-[#f2b01e]" aria-hidden>
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="size-5 fill-current" />
-              ))}
-            </div>
-            <h2 id="rev-title" className="display mt-4 text-[clamp(1.75rem,3vw,2.5rem)] font-light">
-              Read what patients and families say
-            </h2>
-            <p className="mt-3 max-w-[56ch] text-muted">
-              Patient reviews are on Google, in their own words and unedited.
-            </p>
+            <Eyebrow>Patient experiences</Eyebrow>
+            <SectionTitle id="rev-title" className="mt-4">
+              What patients and families say
+            </SectionTitle>
           </div>
-          <Button href={site.googleReviewsUrl} variant="outline" external arrow>
-            Read reviews on Google
-          </Button>
+          <p className="max-w-md text-muted">In their own words, about what the care felt like.</p>
+        </div>
+        <div className="reveal">
+          <TestimonialCarousel />
         </div>
       </Container>
     </section>
