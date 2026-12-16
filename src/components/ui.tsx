@@ -154,8 +154,8 @@ export function Portrait({
           <img
             src={src}
             alt={alt}
-            width={900}
-            height={1337}
+            width={697}
+            height={1040}
             className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto object-contain object-bottom drop-shadow-[0_20px_30px_rgb(11_23_48/0.45)]"
             fetchPriority={priority ? "high" : undefined}
           />
