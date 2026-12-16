@@ -98,7 +98,6 @@ export function Hero() {
                 src={site.portraitHero}
                 alt={`${site.name}, infectious diseases specialist`}
                 priority
-                cutout
                 className="mx-auto aspect-[4/5] w-full max-w-[420px]"
               />
               <div className="relative mx-auto -mt-10 w-[88%] max-w-[360px] rounded-3xl bg-white p-5 shadow-soft lg:absolute lg:-bottom-6 lg:-left-10 lg:mt-0 lg:w-[300px]">
@@ -276,7 +275,7 @@ export function About() {
     <section id="about" aria-labelledby="about-title" className="pb-16 md:pb-24">
       <Container className="grid items-start gap-12 lg:grid-cols-12">
         <div className="reveal lg:sticky lg:top-28 lg:col-span-5">
-          <Portrait src={site.portraitAbout} alt={`${site.name} in consultation`} className="aspect-[4/5] w-full" />
+          <Portrait src={site.portraitAbout} alt={`Portrait of ${site.name}`} className="aspect-[4/5] w-full" />
         </div>
         <div className="lg:col-span-7">
           <div className="reveal">
@@ -308,17 +307,15 @@ export function KnowDoctor() {
       <Container className="grid items-start gap-10 lg:grid-cols-12">
         {/* Profile card */}
         <aside className="reveal overflow-hidden rounded-[32px] bg-navy-900 text-white lg:sticky lg:top-28 lg:col-span-4">
-          <div className="relative h-64 overflow-hidden bg-linear-to-br from-navy-800 via-navy-900 to-teal-700">
-            <MicrobePattern className="absolute -right-12 -top-8 w-[120%] text-white/[0.07]" />
-            <div className="absolute inset-x-[18%] bottom-0 h-[78%] rounded-t-full bg-white/10" aria-hidden />
+          <div className="relative h-80 overflow-hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/hero-doctor.webp"
-              alt=""
-              width={697}
-              height={1040}
+              src="/images/dr-neha-portrait-steth.webp"
+              alt={`Portrait of ${site.name}`}
+              width={1024}
+              height={1280}
               loading="lazy"
-              className="absolute inset-x-0 bottom-0 mx-auto h-[92%] w-auto object-contain object-bottom"
+              className="absolute inset-0 size-full object-cover object-[50%_22%]"
             />
           </div>
           <div className="p-7">

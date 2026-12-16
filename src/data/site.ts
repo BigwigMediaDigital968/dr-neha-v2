@@ -39,8 +39,8 @@ export const site = {
   // TODO(CLIENT): replace with Dr. Neha's professional photos once shot.
   // Current images are faceless Unsplash stock (free licence) so no stranger is
   // presented as her. Set to null to fall back to the "NRP" monogram frame.
-  portraitHero: "/images/hero-doctor.webp" as string | null, // transparent cut-out, rendered with `cutout`
-  portraitAbout: "/images/about-care.jpg" as string | null,
+  portraitHero: "/images/dr-neha-portrait-steth.webp" as string | null, // real portrait (cut-out kept at /images/hero-doctor.webp)
+  portraitAbout: "/images/dr-neha-portrait.webp" as string | null, // real portrait (Dec 2026 shoot)
 };
 
 const waText = (msg: string) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
